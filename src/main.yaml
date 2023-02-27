@@ -1,79 +1,686 @@
 $schema: Dialog
+# 2023/02/22完成初稿
+
+# 已知问题：
+# 1、返回结果对不齐
+# 2、本地不能粘贴
+
+# 2023/02/27修改提示方式和沙盒语法，兼容tidb；更换数据集
+
+
+# 已解决问题：保留下划线，使用 \ 转义，即 \_
+
+# 无特别说明都是最新版的文件（2023/02/27）
+# 结构图链接：https://res.pandateacher.com/OJQ3LVGZ1676515281205.png
+# mysql数据集链接：https://res.pandateacher.com/7T9BEC5M1676456785888.sql
+# mysql数据集网页版测试链接：https://test.pandateacher.com/web/sql/database/tidb?data=https://res.pandateacher.com/7T9BEC5M1676456785888.sql
+
+# sqlite3数据集链接：https://res.pandateacher.com/LE127UR11673605355134.sqlite3（未修改lines，下同）
+# sqlite3数据集网页测试链接：https://prod.pandateacher.com/web/sql/database/sqlite?data=https://res.pandateacher.com/LE127UR11673605355134.sqlite3&sql=select%20*%20from%20lines
+
+
+# MySQL本地搭建对应的数据库
+# MySQL文件下载
+# MySQL本地-创建表单+插入数据：https://res.pandateacher.com/7T9BEC5M1676456785888.sql
+
+# 终端操作
+# C:\Windows\system32>mysql -u root -p                                -- 管理员身份登陆
+# Enter password: ***                                                 -- 输入密码
+# mysql> create database if not exists train default charset utf8mb4; -- 创建train数据库，建表和插入数据文件使用该数据库名
+# mysql> use train;                                                   -- 激活数据库
+# mysql> source C:\Users\EDY\Desktop\7T9BEC5M1676456785888.sql        -- 建表并插入数据，路径必须非中文，使用自己文件所在的路径
+
 
 对话:
   标题: 对话标题
-
+  大纲列表:
+    - 标题: 课前介绍
+      等级: 1
+    - 标题: 今天的函数
+      等级: 1
+    - 标题: 时间加减
+      等级: 1
+    - 标题: 时间差
+      等级: 1
+    - 标题: 时间格式化
+      等级: 1
+    - 标题: 时间的各个部分
+      等级: 1
+    - 标题: 小测试
+      等级: 1
+      
+      
   人物列表:
-    - 姓名: 毛毛  #第一个人物昵称
-      地址: https://static.cleword.cn/uploads/e9937b29/7lF_laun5RonFfosfZH6K.png
+    - 姓名: 吴枫  #第一个人物昵称
+      地址: https://res.pandateacher.com/QKNAE4A61668520897794.jpg
                 #图片可以通过上方工具栏的图片功能上传
-    - 姓名: 大乾  #第二个人物昵称
+    - 姓名: 小白  #第二个人物昵称
       方向: right   #定位该人物为右侧弹出
-      地址: https://static.cleword.cn/images/51wCWhPxfG3HN0vqnQ1Lz.png
+      地址: https://static.cleword.cn/uploads/7f5fdc9b/bszrd6g2BeJjfcojy4Zr2.webp.png
                   #图片可以通过上方工具栏的图片功能上传
-  
+
+#标题1 ############################################################################################
+
   内容:
+
+    - 大纲:
+        标题: 课前介绍 
+        等级: 1
+  
     - 发言:
-        谁: 毛毛  #人物一定要对应上方人物列表中的人物
-        说:
-        - 大家好我是课灵小馆课程设计顾问毛毛。 #对话格式
-        - 来指导大家如果创作一门新课程
-    #注意各个层级的缩进关系哦！
+        谁: 吴枫  #人物一定要对应上方人物列表中的人物
+        说: 
+        - 你好，我是吴枫！
+        - 今天我们开始学习日期处理函数。 
+        - 今天主要讲解比较常用的一些函数：取今天的函数、时间加减函数、时间差函数、时间格式化函数和取时间各个部分的函数。
+        - 涉及到的内容比较多，下面我们逐一讲解。
+      
+
+
+#标题2 ############################################################################################
+
+    - 大纲:
+        标题: 今天的函数 
+        等级: 1
     - 发言:
-        谁: 大乾
-        说:
-        - 我是毛毛老师的小助手大乾。
-        - 帮助毛毛老师做语法的演示补充。
+        谁: 吴枫  #人物一定要对应上方人物列表中的人物
+        说: 
+        - 先来学习获取今天的函数。
+        - 今天的函数包括今天的日期（**CURDATE()**）、此时的时间点（**CURTIME()、now()**）。
+        - 用法特别简单，这些函数就是代表对应的时间，直接用即可。
+        - 三者的差异可以记为：**NOW() = CURDATE() + CURTIME()**。
+        - 来看个小例子（将代码复制并粘贴到练习环境中）。
+        - |
+          ```
+          -- 例子：查看今天的时间
+          SELECT CURDATE(),CURTIME(),NOW()
+          ```
+          
+    - SQL沙盒:
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
+    
+        学习目标:  |
+          例子：查看今天的时间
+          SELECT CURDATE(),CURTIME(),NOW()
+          
+        默认选中表名: users 
+
     - 发言:
-        谁: 毛毛
-        说:
-        - 好的，大乾同学。
-        - 我们现在展示的就是一个完整的对话，记得如果要加同一个人的会话要注意保持格式哦～
-        - 接下来我们来演示下分支功能。
+        谁: 吴枫  #人物一定要对应上方人物列表中的人物
+        说: 
+        - 今天的时间通常用于时间条件判断，包含 **IF() / CASE WHEN**、**WHERE**、**AND** 等条件判断，使用时直接和时间列做比较即可。比如：
+        - |
+          ```
+          -- 取小于今天的订单数
+          SELECT COUNT(*) "订单数"
+          FROM user_orders
+          WHERE paid_time<CURDATE();
+          ```
+          注：将代码复制并粘贴到练习环境中执行。
+        - 下面来做2个练习吧！
     - 发言:
-        谁: 大乾
+        谁: 吴枫  
         说:
-        - 就是不同的选择会展现后续不同的内容哦～
+        - |
+          ✏️✏️ **练习1**
+          **要求：**取小于当前时间的订单数。
+          
+          遇到问题点这里👉👉**Tips**
+        名词解释:
+          - 名词: Tips
+            解释: |
+              提示1：使用表单 **user\_orders**；
+              提示2：使用 **NOW()** 函数；
+              提示3：使用 **COUNT()** 函数。
+              
+              参考：SELECT COUNT(*) "订单数" FROM user\_orders WHERE paid_time<NOW(); 
+
+    - SQL沙盒:
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
+    
+        学习目标:  |
+          练习1：取小于当前时间的订单数
+        默认选中表名: user_orders 
+
+
+    - 发言:
+        谁: 吴枫  
+        说:
+        - |
+          ✏️✏️ **练习2**
+          **要求：**截止今天注册的旅客数。
+          
+          遇到问题点这里👉👉**Tips**
+        名词解释:
+          - 名词: Tips
+            解释: |
+              提示1：使用表单 **stations**；
+              提示2：使用 **CURDATE()** 函数；
+              提示3：使用 **COUNT()** 函数。
+              
+              参考：SELECT COUNT(*) "旅客数" FROM user\_orders WHERE paid\_time<CURDATE(); 
+    - SQL沙盒:
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
+    
+        学习目标:  |
+          练习2：截止今天注册的旅客数
+        默认选中表名: user_orders 
+
+    - 发言:
+        谁: 吴枫  
+        说:
+        - "**今天的时间函数**比较简单，就介绍到这里！"
+
+
+
+#标题3 ############################################################################################
+    - 大纲:
+        标题: 时间加减
+        等级: 1
+
+    - 发言:
+        谁: 吴枫  
+        说:
+        - 接下来，讲讲时间的加减。
+        - 有很多时候，我们在处理数据时，会涉及到时间字段的处理，比如说我只要最近一年，或一个季度，或一个月的数据，或近7天的数据等，这时候就需要对数据对时间进行加减运算。
+        - 我们可以通过对上面介绍的 **今天的时间** 进行 **减** 的操作，从而实现这种相对日期的移动取值。
+        - 常用时间加减的函数有 **DATE\_ADD()** 和 **DATE\_SUB()** ，二者通常可以互换，举个例子来看看（将代码复制并粘贴到练习环境中执行）。
+        - |
+          ```
+          例子1：取之前第3天的日期
+          SELECT DATE_ADD(CURDATE(),interval -3 day) "近3天",DATE_SUB(CURDATE(),interval 3 day) "近3天";
+          ```
+        
+    - SQL沙盒:
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
+    
+        学习目标:  |
+          例子1：取之前第3天的日期
+          SELECT DATE_ADD(CURDATE(),interval -3 day) "近3天",DATE_SUB(CURDATE(),interval 3 day) "近3天";
+        默认选中表名: line 
+    - 发言:
+        谁: 吴枫  
+        说:
+        - 如果目标是要取近3天的数据，则对应的时间字段大于之前第3天的日期即可。
+        - 除了相对 **今天的时间** 的处理，也可以基于某个时间字段进行处理，比如：
+        - |
+          ```
+          -- 取注册一个月内有产生有效订单的旅客数
+          SELECT COUNT(DISTINCT u.user_id) "旅客数"
+          FROM users u
+          JOIN user_orders uo on uo.user_id=u.user_id 
+          AND uo.active=1
+          AND uo.paid_time <= DATE_ADD(u.register_time,interval 1 month)
+          ```
+          注：将代码复制并粘贴到练习环境中执行。
+        - 咋一看似乎很复杂，其实逻辑和上面差不多，就是把 **今天的时间** 的时间替换成了一个字段即可。
+        - |
+          至于不同的时间单位，则需要更换对应的名词，常见的时间单位有：
+          | 时间单位 | 对应参数 |
+          |--|--|
+          | 年 | year |
+          | 月 | month |
+          | 日 | day |
+          | 时 | hour |
+          | 分 | minute |
+          | 秒 | second |
+          | 季度 | quarter |
+          | 周 | week|
+        - 下面自己做两个小练习熟悉下吧。
+    - 发言:
+        谁: 吴枫  
+        说:
+        - |
+          ✏️✏️ **练习1**
+          **要求：**距离发车时间一周内下单的旅客数
+          
+          遇到问题点这里👉👉**Tips**
+        名词解释:
+          - 名词: Tips
+            解释: |
+              提示1：使用 2 个表单 **train\_schedule** 和 **user\_orders**；
+              提示2：使用 **COUNT()** 函数；
+              提示3：使用 **DATE\_ADD()** 函数或 **DATE\_SUB()** 函数，**start\_time** 减 7 天或 1 周。
+              
+              参考：
+                SELECT COUNT(DISTINCT uo.user\_id) "旅客数"
+                FROM train\_schedule ts
+                JOIN user\_orders uo ON uo.train_schedule_id=ts.id
+                AND uo.paid\_time > DATE\_SUB(ts.start\_time,interval 7 day)
+
+    - SQL沙盒:
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
+    
+        学习目标:  |
+          练习1：距离发车时间一周内下单的旅客数
+        默认选中表名: line 
+
+    - 发言:
+        谁: 吴枫  
+        说:
+        - |
+          ✏️✏️ **练习2**
+          **要求：**取注册一个月内未下过单的旅客数
+          
+          遇到问题点这里👉👉**Tips**
+        名词解释:
+          - 名词: Tips
+            解释: |
+              提示1：使用 2 个表单 **users** 和 **user\_orders**；
+              提示2：使用 **COUNT()** 函数；
+              提示3：使用 **DATE\_ADD()** 函数或 **DATE\_SUB()** 函数。
+              
+              参考：
+                SELECT COUNT(*) "旅客数"
+                FROM users u
+                LEFT JOIN user_orders uo on uo.user\_id=u.user\_id 
+                AND uo.paid\_time <= DATE\_ADD(u.register\_time,interval 1 month)
+                WHERE uo.user\_id IS NULL
+    - SQL沙盒:
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
+    
+        学习目标:  |
+          练习2：取注册一个月内未下过单的旅客数
+        默认选中表名: line
+    - 发言:
+        谁: 吴枫  
+        说:
+        - 练习过程中，有使用到一些之前的知识点，如果你忘记了，可以顺带看看之前的学习比较，复习一遍哦！
+
+#标题4 ############################################################################################
+
+
+    - 大纲:
+        标题: 时间差
+        等级: 1
+  
+    - 发言:
+        谁: 吴枫  
+        说:
+        - 接下来来学习时间差的相关函数。
+        - 顾名思义，就是取两个时间的差值。比如：取旅客注册之后多少天下单，下面跑下该例子的代码。
+        - |
+          ```
+          -- 例子：取旅客注册之后多少天下单，返回旅客名和天数
+          SELECT u.user_name "旅客名",DATEDIFF(uo.paid_time,u.register_time) "天数"
+          FROM users u
+          JOIN user_orders uo on uo.user_id=u.user_id;
+          ```
+        
+    - SQL沙盒:
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
+    
+        学习目标:  |
+          例子：取旅客注册之后多少天下单，返回旅客名和天数
+          SELECT u.user_name "旅客名",DATEDIFF(uo.paid_time,u.register_time) "天数"
+          FROM users u
+          JOIN user_orders uo on uo.user_id=u.user_id;
+        默认选中表名: line 
+    - 发言:
+        谁: 吴枫  
+        说:
+        - "**DATEDIFF()** 用于计算天数的间隔，语法为：**DATEDIFF(<被减数>,<减数>)**，即 **<被减数>-<减数>**。"
+        - 一般情况下，求解时间差的场景是以天为单位，所以 **DATEDIFF()** 能够满足大部分求解时间差的场景.
+        - 但是有时候我们需要求解的时间差并不是以天为单位的，而是以月份、以小时、以分钟等为单位，这时候需要通过另外一个函数来解决——**TIMESTAMPDIFF()**。
+        - "**TIMESTAMPDIFF()** 的语法为：**TIMESTAMPDIFF(<时间单位>,<减数>,<被减数>)**，其中时间单位和时间加减中介绍的时间单位是一样的。"
+        - 另外，**TIMESTAMPDIFF()** 也可以实现 **DATEDIFF()** 的效果，接下来使用 **TIMESTAMPDIFF()** 实现上文案例，一起来瞧瞧~
+        - |
+          ```
+          -- 例子：取旅客注册之后多少天下单，返回旅客名和天数
+          SELECT u.user_name "旅客名",TIMESTAMPDIFF(day,u.register_time,uo.paid_time) "天数"
+          FROM users u
+          JOIN user_orders uo on uo.user_id=u.user_id;
+          ```
+          注：将代码复制并粘贴到练习环境中执行查看结果。
+        - 介绍完时间差的函数，下面给你布置两个小练习熟悉一下。
+    - 发言:
+        谁: 吴枫  
+        说:
+        - |
+          ✏️✏️ **练习1**
+          **要求：**取每个旅客的有效订单中，从订票到出发当天时间间隔的平均天数，返回旅客 ID 和平均天数。
+          
+          遇到问题点这里👉👉**Tips**
+        名词解释:
+          - 名词: Tips
+            解释: |
+              提示1：使用 2 个表单 **train\_schedule** 和 **user\_orders**；
+              提示2：使用 **DATEDIFF()** 函数或 **TIMESTAMPDIFF()** 函数；
+              提示3：使用 **AVG()** 函数；
+              提示4：使用 **GROUP BY** 子句;
+              提示5：在求解到时间差之后，还需要加上一层分组聚合，求解每位旅客的平均天数差。
+              
+              参考：
+                SELECT uo.user\_id "旅客ID", AVG(DATEDIFF(ts.start\_time,uo.paid\_time)) "平均天数"
+                FROM train\_schedule ts
+                JOIN user\_orders uo ON uo.train\_schedule\_id=ts.id
+                WHERE uo.active=1
+                GROUP BY uo.user\_id;
+
+    - SQL沙盒:
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
+    
+        学习目标:  |
+          练习1：取每个旅客的有效订单中，从订票到出发当天时间间隔的平均天数，返回旅客名和平均天数
+        默认选中表名: train_schedule 
+
+
+
+    - 发言:
+        谁: 吴枫  
+        说:
+        - |
+          ✏️✏️ **练习2**
+          **要求：**取每个班次出发时间和到站时间相差的小时数，返回班次 ID、车次 ID 和小时数。
+          
+          遇到问题点这里👉👉**Tips**
+        名词解释:
+          - 名词: Tips
+            解释: |
+              提示1：使用表单 **train\_schedule**；
+              提示2：使用 **TIMESTAMPDIFF()** 函数。
+              
+              参考：
+                SELECT ts.id "班次ID",ts.train\_id "班次ID",TIMESTAMPDIFF(hour,ts.start\_time,ts.end\_time) "小时数"
+                FROM train\_schedule ts
+
+    - SQL沙盒:
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
+    
+        学习目标:  |
+          练习2：取每个班次出发时间和到站时间相差的小时数，返回班次 ID、车次 ID 和小时数
+        默认选中表名: train_schedule 
+
+    - 发言:
+        谁: 吴枫  
+        说:
+        - 好了，时间差的函数就介绍到这里。
+#标题5 ############################################################################################
+
+
+
+    - 大纲:
+        标题: 时间格式化
+        等级: 1
+  
+    - 发言:
+        谁: 吴枫  
+        说:
+        - 接下来进入时间格式化函数的学习。
+        - 时间格式化的函数为：**DATE\_FORMAT()**，语法为：**DATE\_FORMAT(<字段>,"<格式化规则>")**。
+        - |
+          格式化规则常用的字符如下：
+          |符号|含义|
+          |--|--| 
+          |%Y|年，1970~9999|
+          |%m|月，00~12|
+          |%d|日，01~31|
+          |%H|时，00~24|
+          |%i|分，00~59|
+          |%s|秒，00~59|
+        - 举个例子来看看（将代码复制并粘贴到练习环境中）。
+        - |
+          ```
+          -- 例子：取每个年月的有效订单数，返回年月和订单数。
+          SELECT DATE_FORMAT(paid_time,"%Y-%m") "年月",COUNT(*) "订单数"
+          FROM user_orders
+          WHERE active=1
+          GROUP BY 年月;
+          ```
+
+    - SQL沙盒:
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
+    
+        学习目标:  |
+          例子：取每个年月的有效订单数，返回年月和订单数。
+          SELECT DATE_FORMAT(paid_time,"%Y-%m") "年月",COUNT(*) "订单数"
+          FROM user_orders
+          WHERE active=1
+          GROUP BY 年月;
+
+        默认选中表名: user_orders
+        
+
+    - 发言:
+        谁: 吴枫  
+        说:
+        - 上面的例子是一个典型的应用，就是统计年月的一些信息。
+        - 除了指定时间单元，还可在匹配规则中使用常数。
+        - |
+          比如说，取上午 8 点到 11 点出发的列车
+          ```
+          SELECT * 
+          FROM train_schedule
+          WHERE start_time BETWEEN DATE_FORMAT(start_time,'%Y-%m-%d 08:00:00') AND DATE_FORMAT(start_time,'%Y-%m-%d 11:00:00');
+          ```
+        - 使用常数项的时候，就是将对应的时间部分替换为常数，直接返回。
+        - 好了，基本知识点讲完了，下面来做 2 个小练习。
+
+    - 发言:
+        谁: 吴枫  
+        说:
+        - |
+          ✏️✏️ **练习1**
+          **要求：**查看每年月旅客的注册数，返回年月和注册数。
+          
+          遇到问题点这里👉👉**Tips**
+        名词解释:
+          - 名词: Tips
+            解释: |
+              提示1：使用表单 **users**；
+              提示2：使用 **DATE\_FORMAT()** 函数；
+              提示3：使用 **GROUP BY()** 子句。
+              
+              参考：
+                SELECT DATE\_FORMAT(register\_time,'%Y-%m') "年月",COUNT(*) "注册数"
+                FROM users
+                GROUP BY 年月;
+
+    - SQL沙盒:
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
+    
+        学习目标:  |
+          练习1：查看每年月旅客的注册数，返回年月和注册数
+        默认选中表名: users 
+
+    - 发言:
+        谁: 吴枫  
+        说:
+        - |
+          ✏️✏️ **练习2**
+          **要求：**查看每年月发车的列车数。
+          
+          遇到问题点这里👉👉**Tips**
+        名词解释:
+          - 名词: Tips
+            解释: |
+              提示1：使用表单 **users**；
+              提示2：使用 **DATE\_FORMAT()** 函数；
+              提示3：使用 **GROUP BY()** 子句。
+              
+              参考：
+                SELECT DATE\_FORMAT(start\_time,'%Y-%m') "年月",COUNT(*) "列车数"
+                FROM train_schedule
+                GROUP BY 年月;
+
+    - SQL沙盒:
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
+    
+        学习目标:  |
+          练习2：查看每年月发车的列车数
+        默认选中表名: users 
+
+    - 发言:
+        谁: 吴枫  
+        说:
+        - 好了，时间的格式化介绍到这里。
+
+#标题6 ############################################################################################
+    - 大纲:
+        标题: 时间的各个部分
+        等级: 1
+    - 发言:
+        谁: 吴枫  
+        说:
+        - 接下来进入另外一个主题，获取时间的各个部分。
+        - 一个完整的是时间字段，通常由年、月、日、时、分、秒等构成，本小节就来介绍怎么获取各个时间部分。
+        - |
+          每一个时间部分都有对应的函数，详见下表：
+          |时间部分|函数|
+          |--|--|
+          |年|YEAR()|
+          |月|MONTH()|
+          |日|DAY()|
+          |时|HOUR()|
+          |分|MINUTE()|
+          |秒|SECOND()|
+          |毫秒|MICROSECOND()|
+          |日期|DATE()|
+          |时间点|TIME()|
+          
+        - 需要哪一个时间部分，直接使用对应的函数即可。
+        - 举个例子来辅助理解一下（将代码复制并粘贴到练习环境中）。
+        - |
+          ```
+          -- 例子：取旅客注册时间的各个部分
+          SELECT 
+               YEAR(register_time)         "年"
+              ,MONTH(register_time)        "月"
+              ,DAY(register_time)          "日"
+              ,HOUR(register_time)         "时"
+              ,MINUTE(register_time)       "分"
+              ,SECOND(register_time)       "秒"
+              ,MICROSECOND(register_time)  "毫秒"
+              ,DATE(register_time)         "日期"
+              ,TIME(register_time)         "时间点"
+          FROM users;
+          ```
+
+    - SQL沙盒:
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
+    
+        学习目标:  |
+          例子：取旅客注册时间的各个部分
+          SELECT 
+               YEAR(register_time)         "年"
+              ,MONTH(register_time)        "月"
+              ,DAY(register_time)          "日"
+              ,HOUR(register_time)         "时"
+              ,MINUTE(register_time)       "分"
+              ,SECOND(register_time)       "秒"
+              ,MICROSECOND(register_time)  "毫秒"
+              ,DATE(register_time)         "日期"
+              ,TIME(register_time)         "时间点"
+          FROM users;
+        默认选中表名: users 
+    - 发言:
+        谁: 吴枫  
+        说:
+        - 获取时间的各个部分的函数相对比较简单，结合业务需要，选择对应的函数直接套用即可。
+        - 下面拿 2 个小练习练练手，熟悉下。
+
+    - 发言:
+        谁: 吴枫  
+        说:
+        - |
+          ✏️✏️ **练习1**
+          **要求：**查看每个小时的订单数，返回小时和订单数。
+          
+          遇到问题点这里👉👉**Tips**
+        名词解释:
+          - 名词: Tips
+            解释: |
+              提示1：使用表单 **user\_orders**；
+              提示2：使用 **HOUR()** 函数；
+              提示3：使用 **GROUP BY** 子句。
+              
+              参考：SELECT HOUR(paid\_time) "小时",COUNT(*) "订单数" FROM user\_orders GROUP BY 小时;
+
+    - SQL沙盒:
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
+    
+        学习目标:  |
+          练习1：查看每个小时的订单数，返回小时和订单数
+        默认选中表名: user_orders 
+
+    - 发言:
+        谁: 吴枫  
+        说:
+        - |
+          ✏️✏️ **练习2**
+          **要求：**查看每个小时旅客的退票数，返回小时和退票数。
+          
+          遇到问题点这里👉👉**Tips**
+        名词解释:
+          - 名词: Tips
+            解释: |
+              提示1：使用表单 **user\_orders**；
+              提示2：使用 **HOUR()** 函数；
+              提示3：使用 **WHERE** 子句。
+              提示4：使用 **GROUP BY** 子句。
+              
+              参考：SELECT HOUR(updated\_time) "小时",COUNT(*) "退票数" FROM user\_orders WHERE active=0 GROUP BY 小时;
+
+    - SQL沙盒:
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
+    
+        学习目标:  |
+          练习2：查看每个小时旅客的退票数，返回小时和退票数
+        默认选中表名: user_orders 
+
+
+
+    - 撒花: 
+    - 发言:
+        谁: 吴枫  
+        说:
+        - 🎉🎉🎉恭喜你完成了本节课程所有知识点的学习！
+        - 本节仅介绍了常用的一些时间的函数，更多的时间函数可以参考：[官方日期函数](https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html)
+        - 接下来进入今天最后一个环节——小测试！加油⛽⛽⛽
+
+#标题7 ############################################################################################
+    - 大纲:
+        标题: 小测试
+        等级: 1
+
+    - 卡片:
+        姓名: 吴枫
+        路径: 测验
+        标题: ✅分支测试题
+        描述: 4道题，快速验证一下自己的掌握情况！
+
+    - 发言:
+        谁: 吴枫  
+        说:
+        - 做个小调查，你觉得今天的知识点难度怎么样？
     - 单选:
         选项:
-        - 选项A（分支1）
-        - 选项B（分支2）
-    #如果不需要分支功能可以不添加下方匹配语法
-    - 匹配:
-      - 模式: 选项A（分支1）
-        内容:
-        - 发言:
-            谁: 毛毛
-            说:
-            - 在分支中，我们依然可以匹配。
-            - 你选择了 A 选项，带大家看一下我们的目录，通过目录可以跳转到自己想看的功能页。
-            - 可以利用目录功能选择自己感兴趣的内容了解
-        
-        - 调用: 目录
-    
-      - 模式: 选项B（分支2）
-        内容:
-        - 发言:
-            谁: 大乾
-            说:
-            - 虽然A选项很重要，但是你选择了 B 选项，我就带你玩玩我们的练习小组件。
-            - 当然，后面还是会带你了解A选项的分支，期待喽！
-            - 下面是一个 **卡片** 示例
-        #这里要注意内容的缩进关系哦！    
-        - 卡片:
-            姓名: 大乾
-            路径: 场景卡片
-            标题: ✅分支测试题
-            描述: 点击查看
-        #卡片语法中路径就是左侧文件的相对路径，这里对应“场景卡片.yaml”
-        - 撒花:
-        - 撒花:
-        #动态效果展示
-        - 发言:
-            谁: 大乾
-            说:
-            - 做完了测试题，那我们的卡片功能就展示完毕啦！开动你的脑筋，创作新的项目吧！
-            - 但是你有好好查看A分支，错过了我再带你了解一下A分支
-        - 调用: 目录
-  
-    
+          - 毫无压力😎！
+          - 还算轻松🙂！
+          - 有一丢丢难🙃！
+          - 好难呀😵！
+
+    - 发言: 
+        谁: 吴枫
+        说: 
+        - 感谢你的反馈！如果觉得难，记得学完之后要勤加练习哦！
+
+
+    - 撒花: 
+    - 完课: 
+    - 结束:
